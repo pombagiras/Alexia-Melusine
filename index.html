@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dossiê Digital de Alexia Melusine - Criadora de conteúdo, pessoa trans não binária, devota das Pombagiras. Conheça sua história, espiritualidade e missão.">
+    <meta name="keywords" content="Alexia Melusine, Pombagira, Trans, Não-Binária, Crossdresser, LGBTQIA+, Criadora de Conteúdo">
+    <meta name="author" content="Alexia Melusine">
+    <meta property="og:title" content="Alexia Melusine - Dossiê Digital">
+    <meta property="og:description" content="Conheça a história de Alexia Melusine: alma feminina, devota das Pombagiras, ativista trans e criadora de conteúdo poderosa.">
+    <meta property="og:type" content="website">
+    <title>Alexia Melusine - Dossiê Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cor-primaria: #8B0000;
+            --cor-secundaria: #1a1a1a;
+            --cor-terciaria: #2d2d2d;
+            --cor-texto: #f0f0f0;
+            --cor-destaque: #dc143c;
+            --cor-fundo: #0a0a0a;
+        }
+
+        body {
+            font-family: 'Georgia', 'Garamond', serif;
+            background: linear-gradient(135deg, var(--cor-fundo) 0%, var(--cor-secundaria) 100%);
+            color: var(--cor-texto);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(180deg, var(--cor-secundaria) 0%, var(--cor-terciaria) 100%);
+            border-bottom: 3px solid var(--cor-primaria);
+            padding: 2rem 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--cor-destaque);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        header .nomes-espirituais {
+            font-size: 1rem;
+            color: var(--cor-primaria);
+            font-style: italic;
+            margin: 0.5rem 0;
+        }
+
+        header .tagline {
+            font-size: 0.95rem;
+            color: #aaa;
+            margin-top: 1rem;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Introdução */
+        .intro {
+            background: rgba(139, 0, 0, 0.1);
+            border-left: 4px solid var(--cor-primaria);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+
+        /* Seções Accordion */
+        .accordion-section {
+            margin: 1rem 0;
+            border: 1px solid var(--cor-primaria);
+            border-radius: 8px;
+            overflow: hidden;
+            background: rgba(45, 45, 45, 0.5);
+        }
+
+        .accordion-header {
+            background: linear-gradient(90deg, var(--cor-primaria) 0%, var(--cor-destaque) 100%);
+            color: white;
+            padding: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .accordion-header:hover {
+            background: linear-gradient(90deg, var(--cor-destaque) 0%, var(--cor-primaria) 100%);
+            padding-left: 1.5rem;
+        }
+
+        .accordion-header .icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active .icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: rgba(26, 26, 26, 0.8);
+        }
+
+        .accordion-content.active {
+            max-height: 2000px;
+        }
+
+        .accordion-body {
+            padding: 1.5rem;
+            color: var(--cor-texto);
+        }
+
+        .accordion-body p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .accordion-body strong {
+            color: var(--cor-destaque);
+        }
+
+        /* Galeria de Imagens */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .galeria-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 2px solid var(--cor-primaria);
+            aspect-ratio: 1;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .galeria-item:hover {
+            transform: scale(1.05);
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Frases Inspiradoras */
+        .frases-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .frase {
+            background: rgba(139, 0, 0, 0.15);
+            border-left: 4px solid var(--cor-destaque);
+            padding: 1rem;
+            border-radius: 4px;
+            font-style: italic;
+            color: #ddd;
+            line-height: 1.7;
+        }
+
+        .frase::before {
+            content: '"';
+            font-size: 2rem;
+            color: var(--cor-primaria);
+            opacity: 0.5;
+        }
+
+        /* Tabelas */
+        .tabela-info {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: rgba(45, 45, 45, 0.5);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .tabela-info th {
+            background: var(--cor-primaria);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .tabela-info td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(139, 0, 0, 0.3);
+        }
+
+        .tabela-info tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tabela-info tr:hover {
+            background: rgba(139, 0, 0, 0.1);
+        }
+
+        /* Links e Botões */
+        a {
+            color: var(--cor-destaque);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: bold;
+        }
+
+        a:hover {
+            color: var(--cor-primaria);
+            text-decoration: underline;
+        }
+
+        .botao-grupo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            justify-content: center;
+        }
+
+        .botao {
+            background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-destaque) 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .botao:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--cor-secundaria);
+            border-top: 3px solid var(--cor-primaria);
+            padding: 2rem 1rem;
+            text-align: center;
+            margin-top: 3rem;
+            color: #aaa;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        footer .axe {
+            color: var(--cor-destaque);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .accordion-header {
+                font-size: 1rem;
+                padding: 1rem;
+            }
+
+            .galeria {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+
+            .container {
+                padding: 0.5rem;
+            }
+
+            .intro {
+                padding: 1rem;
+                margin: 1rem 0;
+            }
+
+            .botao {
+                min-width: 120px;
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            header .nomes-espirituais {
+                font-size: 0.85rem;
+            }
+
+            .accordion-header {
+                font-size: 0.95rem;
+                padding: 0.9rem;
+            }
+
+            .accordion-body {
+                padding: 1rem;
+            }
+
+            .galeria {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+            }
+
+            .tabela-info th,
+            .tabela-info td {
+                padding: 0.7rem;
+                font-size: 0.9rem;
+            }
+
+            .botao {
+                width: 100%;
+                min-width: auto;
+            }
+
+            .botao-grupo {
+                flex-direction: column;
+            }
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .accordion-section {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>✨ Alexia Melusine ✨</h1>
+        <div class="nomes-espirituais">
+            Alexia Luz de Ferro | Alexia Rosa de Fogo
+        </div>
+        <div class="tagline">
+            "Lux in Tenebris Lucet" — A Luz Brilha na Escuridão 🕯️
+        </div>
+    </header>
+
+    <!-- Container Principal -->
+    <div class="container">
+        <!-- Introdução -->
+        <section class="intro">
+            <p>
+                Bem-vindo ao dossiê digital de <strong>Alexia Melusine</strong>, uma criadora de conteúdo, pessoa trans não binária e devota das Pombagiras. 
+                Esta página é um reflexo de sua alma, sua jornada e sua missão de desmistificar as Pombagiras e promover a causa LGBTQIA+. 
+                Explore cada seção para conhecer a profundidade de sua identidade, espiritualidade e arte.
+            </p>
+        </section>
+
+        <!-- Seção 1: Identidade e Expressão de Gênero -->
+        <section class="accordion-section">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>👩 Identidade e Expressão de Gênero</span>
+                <span class="icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>
+                        Alexia Melusine, biologicamente identificada como homem, transcende as normas de gênero ao se reconhecer como uma pessoa trans não binária e crossdresser. 
+                        Sua alma é intrinsecamente feminina, uma percepção que ela descreve como a sensação de ter a "capa do útero" ainda a envolvendo.
+                    </p>
+                    <p>
+                        Essa profunda conexão com o feminino a impulsiona a criar conteúdo sobre o movimento LGBTQIA+, com foco em questões transgender e crossdresser, 
+                        buscando combater o preconceito e a transfobia. Sua jornada é um testemunho da fluidez de gênero e da busca por uma expressão autêntica do ser.
+                    </p>
+                    <p>
+                        <strong>Momento Marcante:</strong> O episódio em que uma colega de trabalho a viu como "uma mulher, uma fêmea como ela" e a convidou a pegar seu batom 
+                        no banheiro feminino foi um momento de validação profunda e um marco em sua autoaceitação.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 2: Espiritualidade e Pombagiras -->
+        <section class="accordion-section">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>🔱 Espiritualidade e as Pombagiras</span>
+                <span class="icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>
+                        A espiritualidade de Alexia é um pilar central de sua existência, manifestada em sua profunda devoção às Pombagiras, 
+                        a quem ela carinhosamente chama de suas "mães espirituais". Ela utiliza os nomes espirituais <strong>Alexia Luz de Ferro</strong> e <strong>Alexia Rosa de Fogo</strong>, 
+                        que simbolizam sua conexão e força dentro desse universo.
+                    </p>
+                    <p>
+                        Um momento marcante em sua vida foi o encontro com uma estátua de Pombagira, descrito como uma epifania que solidificou seu desejo de incorporar 
+                        a essência feminina e poderosa da entidade. Essa experiência, repleta de gratidão e devoção, reforça seu compromisso em viralizar o conhecimento 
+                        sobre as Pombagiras, promovendo uma compreensão mais respeitosa e informada.
+                    </p>
+                    <p>
+                        <strong>Sua Missão:</strong> Desmistificar as Pombagiras, mostrando que elas não são demônios, mas sim entidades poderosas e femininas que merecem respeito e admiração.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 3: Personalidade e Filosofia -->
+        <section class="accordion-section">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>🌙 Personalidade e Filosofia de Vida</span>
+                <span class="icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>
+                        Alexia se descreve como uma <strong>libriana madura</strong>, o que sugere uma personalidade que valoriza o equilíbrio, a justiça e a harmonia. 
+                        Ela é altruísta e possui uma empatia notável, mas também demonstra uma forte assertividade ao proteger seu espaço e silêncio.
+                    </p>
+                    <p>
+                        Sua seletividade em amizades e o apreço pela solidão indicam uma natureza introspectiva, onde <strong>a noite se torna um período de maior fluidez</strong> 
+                        para seus pensamentos e criatividade, tornando-a mais viva e produtiva.
+                    </p>
+                    <p>
+                        A resiliência é uma característica marcante em Alexia, que afirma que <strong>"faria tudo de novo, mesmo com os riscos"</strong>, 
+                        demonstrando uma aceitação plena de sua trajetória. Ela valoriza o legado sobre a matéria, buscando um impacto duradouro em suas ações e ideias.
+                    </p>
+                    <p>
+                        <strong>Crença Central:</strong> "A mente é a maior armadilha de todas, então devem controlar seus medos." Essa filosofia reflete sua consciência 
+                        sobre os desafios internos e a importância do autodomínio.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 4: Interesses Culturais e Artísticos -->
+        <section class="accordion-section">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>🎸 Interesses Culturais e Artísticos</span>
+                <span class="icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>
+                        Os interesses culturais de Alexia são um reflexo de sua personalidade complexa e rica. Ela demonstra uma paixão por gêneros musicais como 
+                        <strong>Heavy Metal, Death Metal e música gótica</strong> (Joy Division, Siouxsie and the Banshees, Bauhaus, New Order, The Sisters of Mercy), 
+                        mas também aprecia artistas como Legião Urbana, Prince, Cazuza, Freddie Mercury, Janis Joplin, Dead or Alive, Culture Club e Village People.
+                    </p>
+                    <p>
+                        Na literatura, Alexia se inclina para o sombrio e o misterioso, com autores como <strong>Edgar Allan Poe e Stephen King</strong>, 
+                        além de livros de São Cipriano e histórias de terror. Essa preferência literária se alinha com sua veia artística, que se manifesta em 
+                        <strong>desenhos à mão (lápis, borracha, papel)</strong> de monstros, caveiras e imagens disformes, distorcidas e diabólicas.
+                    </p>
+                    <p>
+                        O cinema também a inspira, com filmes como <strong>"Priscilla, a Rainha do Deserto"</strong> e <strong>"A Garota Dinamarquesa"</strong>, 
+                        que abordam temas de identidade, transformação e aceitação, ressoando com sua própria jornada.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 5: Frases Inspiradoras -->
+        <section class="accordion-section">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>💭 Frases Inspiradoras</span>
+                <span class="icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>As seguintes frases refletem a profundidade do pensamento de Alexia Melusine:</p>
+                    <div class="frases-container">
+                        <div class="frase">É incrível o que podemos fazer quando sabemos que temos que fazer.</div>
+                        <div class="frase">Gostar é uma palavra muito forte acho que tá me fazendo bem.</div>
+                        <div class="frase">Pode distorcer o tanto que quiser não vai mudar a verdade.</div>
+                        <div class="frase">Cuide de meu corpo da minha alma cuido eu.</div>
+                        <div class="frase">A mente é a maior armadilha de todas, então devem controlar seus medos.</div>
+                        <div class="frase">Certo, vamos fazer alguma coisa. Mas vamos fazer do jeito mais difícil.</div>
+                        <div class="frase">Não estou sofrendo pelo contrário é você quem está.</div>
+                        <div class="frase">A minha evolução não é suja É sim conseguido com o sentimento mais Sublime que existe o amor.</div>
+                        <div class="frase">A diferença não é que sou mais que você só fui mais longe.</div>
+                        <div class="frase">Se é para sonhar! Que seja grande.</div>
+                        <div class="frase">A vida é de quem se atreve a viver.</div>
+                        <div class="frase">O que você tem de diferente é o que você tem de mais bonito.</div>
+                        <div class="frase">Nós só temos agora a incerteza.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 6: Causas e Engajamento Social -->
+        <section class="accordion-section">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>🏳️‍🌈 Causas e Engajamento Social</span>
+                <span class="icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>
+                        Alexia é uma voz ativa na defesa de causas sociais, com um foco especial na <strong>desmistificação das Pombagiras</strong> 
+                        e na promoção do <strong>movimento LGBTQIA+</strong>, particularmente a causa trans e crossdresser.
+                    </p>
+                    <p>
+                        Ela acredita firmemente que <strong>"você é o que quiser"</strong> e sente um profundo prazer e dever em nutrir essas causas. 
+                        Sua paixão por trabalhar em ambientes com pessoas alternativas – travestis, lésbicas, gays, crossdressers, não binários – 
+                        a energiza e a faz sentir-se viva, reforçando seu senso de pertencimento e propósito.
+                    </p>
+                    <p>
+                        Suas causas não são um modismo, mas sim uma expressão genuína de sua identidade e valores. O conhecimento sobre as Pombagiras 
+                        é uma missão que a nutre e lhe dá mais vida.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 7: Galeria de Fotos -->
+        <section class="accordion-section">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>📸 Galeria de Fotos</span>
+                <span class="icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>Uma seleção de momentos que capturam a essência de Alexia Melusine:</p>
+                    <div class="galeria">
+                        <div class="galeria-item">
+                            <img src="https://raw.githubusercontent.com/alexialuzdeferro/pombagira-revelada/refs/heads/main/Al%C3%AA%20(3).png" alt="Tatuagem no braço">
+                        </div>
+                        <div class="galeria-item">
+                            <img src="https://raw.githubusercontent.com/alexialuzdeferro/pombagira-revelada/refs/heads/main/Al%C3%AA%20(4).png" alt="Cabelo curto">
+                        </div>
+                        <div class="galeria-item">
+                            <img src="https://raw.githubusercontent.com/alexialuzdeferro/pombagira-revelada/refs/heads/main/Al%C3%AA%20(2).png" alt="Foto 1">
+                        </div>
+                        <div class="galeria-item">
+                            <img src="https://raw.githubusercontent.com/alexialuzdeferro/pombagira-revelada/refs/heads/main/Al%C3%AA%20(5).png" alt="Foto 2">
+                        </div>
+                        <div class="galeria-item">
+                            <img src="https://raw.githubusercontent.com/alexialuzdeferro/card-photos/refs/heads/main/ChatGPT%20Image%2023%20de%20dez.%20de%202025%2C%2013_54_19.png" alt="Foto 3">
+                        </div>
+                        <div class="galeria-item">
+                            <img src="https://raw.githubusercontent.com/alexialuzdeferro/pombagira-revelada/refs/heads/main/Al%C3%AA%20(8).png" alt="Foto 4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 8: Conecte-se -->
+        <section class="accordion-section">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>🔗 Conecte-se</span>
+                <span class="icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>Siga o trabalho de Alexia Melusine nas redes sociais:</p>
+                    <div class="botao-grupo">
+                        <a href="https://www.tiktok.com/@almasdepombagira" class="botao" target="_blank">TikTok @almasdepombagira</a>
+                        <a href="https://github.com/alexialuzdeferro" class="botao" target="_blank">GitHub</a>
+                        <a href="https://www.instagram.com/reel/DTz3zeejgsw/" class="botao" target="_blank">Instagram</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><span class="axe">✨ Axé, Luz e Liberdade ✨</span></p>
+        <p>Dossiê Digital de Alexia Melusine</p>
+        <p>"Lux in Tenebris Lucet" — A Luz Brilha na Escuridão 🕯️</p>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">© 2026 Alexia Melusine | Criado com Amor e Axé</p>
+    </footer>
+
+    <script>
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const isActive = header.classList.contains('active');
+
+            // Fechar todas as outras seções
+            document.querySelectorAll('.accordion-header').forEach(h => {
+                if (h !== header) {
+                    h.classList.remove('active');
+                    h.nextElementSibling.classList.remove('active');
+                }
+            });
+
+            // Toggle da seção atual
+            header.classList.toggle('active');
+            content.classList.toggle('active');
+        }
+
+        // Abrir a primeira seção por padrão
+        window.addEventListener('load', () => {
+            const firstHeader = document.querySelector('.accordion-header');
+            if (firstHeader) {
+                firstHeader.classList.add('active');
+                firstHeader.nextElementSibling.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
